@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <title>Sign In - Madayaw Laundry Shop</title>
+</head>
+<body class="signin">
+  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="login">
+    <h2>Madayaw Laundry Shop</h2>
+    <p>Please sign in to continue.</p>
+    <p class="red" id="error" role="alert"></p>
+    <form id="form">
+      <input name="username" placeholder="Username" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <label><input type="checkbox" onchange="this.form.password.type = this.checked ? 'text' : 'password'"> Show password</label>
+      <button>Sign In</button>
+    </form>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script>
+    document.getElementById("form").onsubmit = async ev => {
+      ev.preventDefault();
+      const f = ev.target, name = f.username.value.trim();
+      const { error } = await db.auth.signInWithPassword({
+        email: name.includes("@") ? name : name + "@madayaw.app",
+        password: f.password.value
+      });
+      if (error) document.getElementById("error").textContent =
+        error.status === 400 ? "Wrong username or password." : "Cannot sign in: " + error.message;
+      else location.href = "index.html";
+    };
+  </script>
+</body>
+</html>

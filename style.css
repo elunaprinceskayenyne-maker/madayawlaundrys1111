@@ -1,0 +1,52 @@
+:root { --ink:#16325c; --aqua:#0b7f8c; --foam:#eaf7f8; --sun:#ffd166; --line:#cfe6e9; --red:#b4233a; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Nunito, "Segoe UI", sans-serif; background: var(--foam); color: var(--ink); }
+h1, h2, .stats b { font-family: Fredoka, "Segoe UI", sans-serif; }
+header { background: var(--ink); color: #fff; padding: 22px max(20px, calc((100% - 1060px) / 2)) 46px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+header h1 { margin: 0; font-size: 24px; }
+header a { color: var(--sun); margin-left: 8px; }
+main { max-width: 1100px; margin: -24px auto 40px; padding: 0 20px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stats > * { background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 16px 20px; text-align: left; color: var(--ink); }
+.stats b { display: block; font-size: 30px; }
+.stats .warn { background: #fff4d6; border-color: var(--sun); }
+.stats [aria-pressed="true"] { background: var(--sun); }
+.panel { background: #fff; border-radius: 20px; padding: 22px; margin-bottom: 20px; overflow-x: auto; }
+h2 { margin: 0 0 14px; font-size: 20px; }
+input, select, button { font: inherit; padding: 10px 16px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+button { cursor: pointer; font-weight: 700; }
+form[action], .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+form[action] input, form[action] select { flex: 1 1 170px; }
+.tools input { flex: 1 1 240px; }
+form[action] button, .login button, #yes { background: var(--aqua); border-color: var(--aqua); color: #fff; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+th button { border: 0; padding: 0; }
+th button::after { content: " ↕"; color: var(--aqua); }
+tbody tr:hover { background: var(--foam); }
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper button { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
+.stepper span { min-width: 34px; text-align: center; font-weight: 700; }
+em { background: var(--sun); border-radius: 20px; padding: 3px 10px; margin-left: 8px; font-size: 12px; font-style: normal; white-space: nowrap; }
+.actions { white-space: nowrap; }
+.actions a { color: var(--aqua); font-weight: 700; margin-right: 10px; }
+.del { color: var(--red); padding: 5px 12px; }
+dialog { border: 0; border-radius: 20px; padding: 26px; color: var(--ink); }
+dialog::backdrop { background: rgb(22 50 92 / .55); }
+#yes.danger { background: var(--red); border-color: var(--red); }
+.toast { position: fixed; right: 20px; bottom: 20px; background: var(--ink); color: #fff; padding: 14px 22px; border-radius: 14px; animation: toast 3s forwards; }
+@keyframes toast { from { opacity: 0; transform: translateY(20px); } 10%, 85% { opacity: 1; transform: none; } to { opacity: 0; visibility: hidden; } }
+.signin { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(#16325c, #0b7f8c); }
+.login { position: relative; width: 100%; max-width: 380px; background: #fff; border-radius: 28px; padding: 34px 30px; text-align: center; }
+.login input:not([type="checkbox"]), .login button { width: 100%; margin: 6px 0; }
+.login label { display: block; text-align: left; font-size: 14px; margin: 4px 0; }
+.red { color: var(--red); }
+.bubbles i { position: fixed; bottom: -120px; left: 8%; width: 60px; height: 60px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .5); background: rgb(255 255 255 / .1); animation: rise 12s linear infinite; }
+.bubbles i:nth-child(2) { left: 22%; width: 28px; height: 28px; animation-delay: 4s; }
+.bubbles i:nth-child(3) { left: 40%; width: 90px; height: 90px; animation-delay: 7s; }
+.bubbles i:nth-child(4) { left: 65%; width: 36px; height: 36px; animation-delay: 2s; }
+.bubbles i:nth-child(5) { left: 78%; width: 74px; height: 74px; animation-delay: 5s; }
+.bubbles i:nth-child(6) { left: 90%; width: 24px; height: 24px; animation-delay: 9s; }
+@keyframes rise { to { transform: translateY(-120vh); } }
+@media (prefers-reduced-motion: reduce) { .bubbles { display: none; } .toast { animation-duration: 6s; } }

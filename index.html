@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <title>Madayaw Laundry Shop Inventory</title>
+</head>
+<body>
+  <header>
+    <h1>Madayaw Laundry Shop Inventory</h1>
+    <div>Hello, <span id="user"></span> | <a href="#" id="logout">Sign Out</a></div>
+  </header>
+  <main>
+    <section class="stats">
+      <button type="button" id="all"><b id="count">0</b>items on the shelf</button>
+      <button type="button" id="low" class="warn" aria-pressed="false"><b id="lowCount">0</b>low on stock (tap to view)</button>
+      <div><b id="value">₱0.00</b>total stock value</div>
+    </section>
+    <div class="panel">
+      <h2 id="formTitle">Add Item</h2>
+      <form id="itemForm" action="#">
+        <input name="item_name" placeholder="Item name" maxlength="100" required>
+        <select name="category_id" required><option value="">Select category</option></select>
+        <input name="quantity" type="number" min="0" placeholder="Quantity" required>
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price" required>
+        <button id="save">Add</button>
+        <a href="#" id="cancel" hidden>Cancel</a>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Item List</h2>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+        <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+      </div>
+      <table>
+        <thead><tr>
+          <th><button type="button" data-sort="name">Item</button></th>
+          <th><button type="button" data-sort="category">Category</button></th>
+          <th><button type="button" data-sort="qty">Quantity</button></th>
+          <th><button type="button" data-sort="price">Price</button></th>
+          <th>Actions</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty" hidden>No items match. Clear the search or add a new item above.</p>
+    </div>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2>Delete this item?</h2>
+      <p id="what"></p>
+      <button value="delete" id="yes" class="danger">Delete item</button>
+      <button value="" class="ghost">Keep it</button>
+    </form>
+  </dialog>
+  <div class="toast" role="status" id="toast" hidden></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
